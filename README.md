@@ -37,13 +37,24 @@ A compact, portable Wi-Fi 2.4 GHz spectrum analyzer and packet sniffer built on 
 * **`BACK` (GPIO 32):** Return to the Spectrum Graph screen.
 * **`UP` (GPIO 27) / `DOWN` (GPIO 26):** Scroll through the list of detected Wi-Fi networks.
 
-## Installation (Arduino IDE)
-1. Install the **ESP32 board package** via the Arduino Boards Manager.
-2. Select **ESP32 Dev Module** under *Tools → Board*.
-3. Install the required libraries via *Sketch → Include Library → Manage Libraries*:
-   * `Adafruit GFX Library`
-   * `Adafruit SSD1306`
-4. Open `WiFi_Noise_Analyzer.ino` and upload it to your ESP32.
+## How to Flash (Web Browser — No IDE Required)
+
+1. **Download the Firmware:**
+   Go to the [**Releases**](../../releases) section of this repository and download the latest merged binary file (`esp32-wifi-spectrum-analyzer-vX.X.bin`).
+2. **Connect Your ESP32:**
+   Plug your ESP32-WROOM-32 into your computer using a data-capable USB cable.
+3. **Open a Web Flasher:**
+   Open [ESP Web Tool](https://huhn.me) or [Adafruit WebSerial ESPTool](https://github.io) in a Chromium-based browser (**Google Chrome**, **Microsoft Edge**, or **Opera**).
+4. **Connect to the Serial Port:**
+   * Click **Connect** (set baud rate to `921600` or `115200`).
+   * Select your ESP32 COM/Serial port from the popup list.
+   * *(Optional)* Hold the **BOOT** button on the ESP32 while connecting if it fails to enter bootloader mode automatically.
+5. **Erase & Flash:**
+   * Click **Erase** to wipe previous flash memory (recommended for clean installation).
+   * Set the flash offset/address to **`0x0`**.
+   * Select the downloaded `.bin` firmware file and click **Program / Flash**.
+6. **Reboot:**
+   Once flashing reaches 100%, press the **EN / RST** button on your ESP32 (or unplug and replug USB). The spectrum analyzer will boot immediately.
 
 ## Disclaimer
 This project is intended for educational purposes, network diagnostics, and wireless environment analysis. It operates passively in promiscuous mode and does not transmit deauthentication frames or interfere with wireless networks.
