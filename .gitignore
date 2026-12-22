@@ -1,0 +1,22 @@
+# Папки сборки Arduino IDE
+build/
+*.bin
+*.elf
+*.map
+
+# Временные файлы и кэш
+*.tmp
+*.bak
+*.swp
+*~
+
+# Настройки IDE и редакторов
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Системные файлы ОС
+.DS_Store
+Thumbs.db
+desktop.ini
